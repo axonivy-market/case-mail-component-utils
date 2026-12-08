@@ -1,197 +1,297 @@
-# Case-Mail-Komponente
+# Case Mail Komponente Utils
 
-Eine einfache E-Mail-Komponente zum Senden und Empfangen von Nachrichten, die einem bestimmten Ivy-Fall zugeordnet sind. Gesendete E-Mails werden automatisch mit dem zugehörigen Fall verknüpft. So lässt sich die Kommunikation im Workflow nachvollziehen und verwalten.
+Ein kompaktes E-Mail-Modul zum Senden und Empfangen von Nachrichten, die einem
+bestimmten Ivy-Case zugeordnet sind. Alle ausgehenden E-Mails werden automatisch
+mit dem jeweiligen Case verknüpft – so bleibt die gesamte Kommunikation
+jederzeit nachvollziehbar und zentral im Workflow verfügbar.
 
-Die Case-Mail-Komponente unterstützt das Senden, Empfangen, Beantworten, Weiterleiten und erneute Senden von E-Mails, die mit einem Ivy-Fall verknüpft sind.
-- Eine E-Mail-Listenansicht zeigt wichtige Informationen wie Datum, Absender, Empfänger und Betreff.
-- Detailansichten und die Integration in Prozesse ermöglichen eine lückenlose Nachverfolgung der Kommunikation.
-- Die Komponente unterstützt Feldvalidierung, Fehlerbehandlung mit Wiederholungsversuchen und die Verwaltung von Admin-Aufgaben für fehlgeschlagene E-Mails.
-- Der Inhalt und die Anhänge der Originalnachricht bleiben beim Antworten, Weiterleiten und erneuten Senden erhalten.
+Der Case Mail Komponente unterstützt das Versenden, Empfangen, Beantworten,
+Weiterleiten und erneute Versenden von E-Mails.
+- Eine Listenansicht zeigt die wichtigsten Informationen wie Datum, Absender,
+  Empfänger und Betreff.
+- Detailansichten und die Integration in Prozesse sorgen für eine lückenlose
+  Nachverfolgung.
+- Eingaben werden validiert, Fehler automatisch behandelt und bei Bedarf wird
+  fehlgeschlagenes Versenden erneut versucht; fehlgeschlagene Nachrichten
+  erzeugen eine Admin-Aufgabe.
+- Inhalt und Anhänge bleiben bei Antworten, Weiterleitungen und erneutem Versand
+  vollständig erhalten.
 
 ## Demo
-
 ### E-Mail-Listenansicht
-Zeigt eine Liste aller E-Mails.
+Übersicht aller E-Mails zu einem Fall.
 
 ![Alt text](images/email-list.png)
 
-### E-Mail-Detailansicht
-Zeigt alle Details einer ausgewählten E-Mail.
+
+### E-Mail-Details
+Anzeige der vollständigen Informationen zu einer ausgewählten Nachricht.
 
 ![Alt text](images/email-details.png)
 
+
 ### Neue E-Mail
-- Ermöglicht das Verfassen und Senden neuer E-Mails.
-- Feldvalidierungen:
-  - `From`: Pflichtfeld; muss eine gültige E-Mail-Adresse enthalten.
-  - `To`: Pflichtfeld; muss eine gültige Liste von E-Mail-Adressen enthalten.
-  - `CC`: Optional; falls angegeben, muss der Wert eine gültige Liste von E-Mail-Adressen enthalten.
+- Erstellen und Versenden neuer Nachrichten.
+- Validierungen:
+  - `From`: Pflichtfeld; gültige Adresse erforderlich.
+  - `To`: Pflichtfeld; gültige Liste von Adressen erforderlich.
+  - `CC`: Optional; falls angegeben, gültige Liste von Adressen.
 
 ![Alt text](images/new-email.png)
 
-### Antwort-E-Mail
-Die Felder werden automatisch anhand der ursprünglichen E-Mail ausgefüllt:
-- `Subject`: erhält das Präfix `RE:`.
-- `Body`:
-  ```
-  <neue Nachricht>
 
-  Von: <ursprünglicher Absender>
-  Gesendet: <ursprüngliches Sendedatum>
-  An: <ursprüngliche Empfänger>
-  CC: <ursprüngliche CC-Empfänger>
-  Betreff: <ursprünglicher Betreff>
-  <ursprünglicher Text>
-  ```
+### Antwort-E-Mail
+Automatische Übernahme der wichtigsten Daten der ursprünglichen Nachricht:
+  - `Subject`: wird mit `RE:` ergänzt
+  - `Body`: enthält die ursprüngliche Nachricht mit Absender, Datum, Empfänger,
+    Betreff und Text
+    ```
+    <neue Nachricht>
+
+    Von: <ursprünglicher Absender>
+    Gesendet: <ursprüngliches Sendedatum>
+    An: <ursprünglicher Empfänger>
+    CC: <ursprüngliche CC-Empfänger>
+    Betreff: <ursprünglicher Betreff>
+    <ursprünglicher Text>
+    ```
 
 ![Alt text](images/reply-email.png)
 
+
 ### E-Mail weiterleiten
-Dient zum Weiterleiten empfangener Nachrichten:
-- `From`: ursprünglicher Absender.
-- `To`: vom Benutzer festgelegt.
-- `Subject`: erhält das Präfix `FW:`.
-- `Body`: enthält die vollständigen Angaben zur Originalnachricht.
-- Anhänge: Die ursprünglichen Anhänge werden übernommen.
+Weiterleitung eingegangener Nachrichten:
+  - `From`: ursprünglicher Absender
+  - `To`: vom Benutzer definiert
+  - `Subject`: wird mit `FW:` ergänzt
+  - `Body`: enthält die gesamte Originalnachricht
+  - Anhänge: werden übernommen
 
 ![Alt text](images/forward.png)
 
 ### E-Mail erneut senden
-- Nur für E-Mails mit dem Status `Sent` verfügbar.
-- Sendet eine bereits versendete E-Mail erneut:
-  - `From`, `To`, `Subject`: wie in der Originalnachricht.
-  - `Body`:
+- Verfügbar nur für Nachrichten mit Status `Sent`
+- Sendet eine E-Mail erneut mit denselben Daten (Absender, Empfänger, Betreff,
+  Text, Anhänge)
+  - `Von`, `An`, `Betreff`: Wie im Original.
+  - `Haupttext`:
     ```
     <<<<  Dies ist eine Kopie einer bereits gesendeten E-Mail  >>>>>
 
     Originalnachricht:
-    <ursprünglicher Text>
+    <Originaltext>
     ```
-  - Anhänge: Die ursprünglichen Anhänge werden übernommen.
+  - Anhänge: Die Originalanhänge sind enthalten.
 
-![Alt text](images/resend-confirmation.png)
+![Alt text](images/resend-confirmation.png)\
+![Alt text]{2}
 
-![Alt text](images/resend-email.png)
+![Alternativtext](images/resend-email.png)
+
 
 ### Fehlerbehandlung
 - Automatischer Wiederholungsmechanismus:
-  - Die Anzahl der Wiederholungsversuche und das Intervall werden über folgende Variablen konfiguriert:
+  - Anzahl (`mailLoopRepeatNumber`) und Intervall (`mailLoopRepeatDelay`)
+    konfigurierbar
     - `mailLoopRepeatNumber`
     - `mailLoopRepeatDelay`
-- Schlagen alle Wiederholungsversuche fehl, wird eine Admin-Aufgabe erstellt.
+- Scheitern alle Versuche, wird eine Admin-Aufgabe erstellt
 
 ### Admin-Aufgaben
-- **Abbrechen:** Bricht die Aufgabe ab und beendet den Prozess.
-- **Erneut versuchen:** Versucht, die E-Mail erneut zu senden. Schlägt der Versand fehl, wird die konfigurierte Wiederholungslogik angewendet und bei Bedarf eine weitere Admin-Aufgabe erstellt.
+- **Abbrechen:** Aufgabe beenden
+- **Erneut versuchen:** Versand erneut starten; bei Fehlschlag greift die
+  Wiederholungslogik und ggf. wird eine neue Aufgabe erzeugt
 
-![Alt text](images/admin-task.png)
+![Alt text](images/admin-task.png)\
+![Alt text]{2}
 
-![Alt text](images/admin-task-detail.png)
+![Alternativtext](images/admin-task-detail.png)
 
-### Empfangene E-Mails
-Die Komponente ruft alle E-Mails aus dem Postfach ab, deren Betreff dem in der Variablen `subjectMatches` definierten Muster entspricht.
+### Eingegangene E-Mail
+Ruft alle E-Mails aus dem Postfach ab, deren Betreff mit dem Muster
+übereinstimmt, das in der Variablen „subjectMatches“ von „ `“ definiert ist:`.
 
-Enthält der Betreff eine gültige Fallreferenz gemäß der Variablen `caseReferenceRegex`, wird die E-Mail in den Ordner `processedFolderName` verschoben. Andernfalls wird sie in den Ordner `errorFolderName` verschoben.
+Wenn die E-Mail im Betreff eine gültige Fallreferenz enthält (wie in der
+Variablen „caseReferenceRegex“ unter `` definiert), wird sie in den Ordner „
+`“ unter processedFolderName` verschoben; andernfalls wird sie in den Ordner „
+`“ unter errorFolderName` verschoben.
 
-Nach der Verarbeitung der E-Mail wird eine Aufgabe für einen Benutzer mit der in der Variablen `retrieveMailTaskRole` definierten Rolle erstellt.
+Nachdem die E-Mail verarbeitet wurde, wird eine Aufgabe für den Benutzer
+erstellt, dessen Rolle in der Variablen „retrieveMailTaskRole“ (` ) unter „ `“
+definiert ist.
+
+## Einrichtung
 
 ## Konfiguration
+1. Maximale Größe des Request-Body konfigurieren
 
-1. **Maximale Größe des Request-Bodys konfigurieren**
-
-   Legen Sie die maximale Größe (in Byte) des Request-Bodys fest, den der Server bei folgenden Vorgängen zwischenspeichern oder speichern soll:
+   Legen Sie die maximale Größe (in Byte) des Request-Bodys fest, die der Server
+   während folgender Vorgänge zwischenspeichern/speichern soll:
    - FORM- oder CLIENT-CERT-Authentifizierung
    - HTTP/1.1-Upgrade-Anfragen
 
-   **Konfiguration in `ivy.yaml`:**
-   ```yaml
-   Http:
-     MaxPostSize: 2097152
-   ```
-   👉 Referenz: [Axon Ivy Docs – ivy.yaml](https://developer.axonivy.com/doc/14.0.0/engine-guide/configuration/files/ivy-yaml.html)
+   **So konfigurieren Sie das Programm:**
+   - In „ `“ unter „ivy.yaml“ steht: „` “:
+     ```yaml
+     Http:
+       MaxPostSize: 2097152
+     ```
+     👉 Referenz: [Axon Ivy Docs –
+     ivy.yaml](https://developer.axonivy.com/doc/14.0.0/engine-guide/configuration/files/ivy-yaml.html)
 
-   **Konfiguration in nginx:**
-   ```nginx
-   client_max_body_size 150M;
-   ```
+   - In der Nginx-Konfiguration unter „ **“ (** ):
+     ```nginx
+     client_max_body_size 150M;
+     ```
 
-2. **Projektvariablen festlegen**
+2. Legen Sie in Ihrem Projekt die folgenden Variablen fest:
+```
+@variables.yaml@
+```
 
-   Legen Sie in Ihrem Projekt die folgenden Variablen fest:
-   ```
-   @variables.yaml@
-   ```
+3. Richten Sie Ordner in Ihrem E-Mail-Postfach ein
 
-3. **Ordner im Postfach einrichten**
+   Wenn Sie die Funktion für empfangene E-Mails nutzen, legen Sie in Ihrem
+   Postfach zwei Ordner an, wie in den Variablen „ `“ („processedFolderName“` )
+   und „ `“ („errorFolderName“` ) konfiguriert.
 
-   Wenn Sie die Funktion zum Empfangen von E-Mails verwenden, legen Sie in Ihrem Postfach die beiden Ordner an, die in den Variablen `processedFolderName` und `errorFolderName` konfiguriert sind.
+## Leitfaden – E-Mail-Empfang und Fallzuweisung
 
-## Leitfaden – Empfangene E-Mails und Fallzuordnung
+Dieser Abschnitt hilft Ihnen zu verstehen, wie eingehende E-Mails mit Fällen
+verknüpft werden und wie Sie die Komponente an Ihr Projekt anpassen können.
 
-Dieser Abschnitt erklärt, wie eingehende E-Mails mit Fällen verknüpft werden und wie Sie die Komponente an Ihr Projekt anpassen können.
+#### Wie die Groß-/Kleinschreibung gespeichert wird
 
-### Speicherung der Fallreferenz
+Wenn eine E-Mail abgerufen wird, extrahiert die Komponente eine **Fallreferenz**
+aus dem Betreff (z. B. `C-2025-01` aus `[Ref=C-2025-01]`). Diese Extraktion
+erfolgt durch die Methode **`getReferenceCaseId(String subject)`** (in
+`AbstractEmailHandler`), die Sie überschreiben können, um Ihre eigene Logik zu
+verwenden. Die Referenz ist einfach die Zeichenfolge, die angibt, „zu welchem
+Fall diese E-Mail gehört“.
 
-Beim Abrufen einer E-Mail extrahiert die Komponente eine **Fallreferenz** aus dem Betreff, zum Beispiel `C-2025-01` aus `[Ref=C-2025-01]`. Dafür wird die Methode **`getReferenceCaseId(String subject)`** in `AbstractEmailHandler` verwendet. Sie können diese Methode überschreiben und eine eigene Logik implementieren. Die Fallreferenz ist die Zeichenfolge, die angibt, zu welchem Fall die E-Mail gehört.
+Diese Zeichenfolge ist in einem persistenten Feld der Entität „ **“ unter
+„Mail“** mit dem Namen „ **`“ und der Case-ID`** gespeichert. Also:
+**`Mail.caseId` = die Fallreferenz** (die von Ihnen extrahierte Kennung). Alle
+E-Mails werden im Axon-Ivy-Repository gespeichert; es gibt keine direkte
+Verknüpfung von „Mail“ zu einem Ivy-Fallobjekt. Die einzige Verknüpfung ist
+dieser Wert **`caseId`**.
 
-Diese Zeichenfolge wird im persistenten Feld `caseId` der Entität `Mail` gespeichert. Das bedeutet: **`Mail.caseId` enthält die Fallreferenz**, also die extrahierte Kennung. Alle E-Mails werden im Axon Ivy Repository gespeichert. Es gibt keine direkte Verknüpfung zwischen einer `Mail`-Entität und einem Ivy-Fallobjekt; die Verknüpfung erfolgt ausschließlich über den Wert `caseId`.
+#### Was Sie benötigen, damit E-Mails in einem Fall angezeigt werden
 
-### Voraussetzungen, damit E-Mails bei einem Fall angezeigt werden
+1. **Betreffformat** — Der E-Mail-Betreff muss Text enthalten, der mit
+   `caseReferenceRegex` übereinstimmt, wobei die erste Erfassungsgruppe ****
+   (oder Ihre benutzerdefinierte Logik) die Fallkennung definiert. Beispiel: Bei
+   einem „caseReferenceRegex“ von `: \[Ref=(.+?)\]` ergibt ein Betreff wie „
+   `Re: Invoice [Ref=C-2025-01]“` den Wert „ `C-2025-01“`, der standardmäßig im
+   Feld „caseId“ `der E-Mail gespeichert wird.`
 
-1. **Betreffformat** – Der Betreff der E-Mail muss Text enthalten, der dem Muster `caseReferenceRegex` entspricht. Die erste Erfassungsgruppe – oder Ihre eigene Logik – bestimmt die Fallkennung. Beispiel: Bei `caseReferenceRegex: \[Ref=(.+?)\]` ergibt der Betreff `Re: Invoice [Ref=C-2025-01]` die Kennung `C-2025-01`. Standardmäßig wird sie im Feld `caseId` der `Mail`-Entität gespeichert.
+2. **Fall-UI-** – Verwenden Sie in dem Prozess oder auf der Seite, auf der Sie
+   E-Mails zu einem Fall anzeigen, die MailBrowser-Komponente** von **und
+   übergeben Sie **dieselbe Kennung** wie das Attribut „caseId“` von `(z. B.
+   `caseId="#{data.caseId}"`). Der MailBrowser listet E-Mails auf, bei denen
+   `Mail.caseId` diesem Wert entspricht. Daher muss die von Ihnen übergebene
+   Kennung mit dem Wert übereinstimmen, der beim Abrufen der E-Mail gespeichert
+   wurde.
 
-2. **Fall-UI** – Verwenden Sie in dem Prozess oder auf der Seite, auf der Sie die E-Mails eines Falls anzeigen, die Komponente `MailBrowser`. Übergeben Sie ihr über das Attribut `caseId` dieselbe Kennung, zum Beispiel `caseId="#{data.caseId}"`. Der `MailBrowser` zeigt E-Mails an, deren `Mail.caseId` diesem Wert entspricht. Die übergebene Kennung muss daher mit dem beim Abrufen der E-Mail gespeicherten Wert übereinstimmen.
+#### Wo werden importierte E-Mails gespeichert und wie sind sie verknüpft?
 
-### Speicherort und Verknüpfung importierter E-Mails
+- **Speicherung:** Importierte E-Mails werden als „ **“-Mail-**
+  -Geschäftsdatenentitäten im Axon Ivy-Repository **** gespeichert. Anhänge
+  werden als „ **“-Anhang-** -Entitäten mit einer `mailId` -Referenz auf die
+  E-Mail gespeichert. Die Originalnachricht kann ebenfalls als Anhang
+  gespeichert werden (z. B. `.eml`).
 
-- **Speicherung:** Importierte E-Mails werden als Geschäftsdaten-Entitäten vom Typ `Mail` im Axon Ivy Repository gespeichert. Anhänge werden als Entitäten vom Typ `Attachment` gespeichert und über `mailId` mit der E-Mail verknüpft. Die Originalnachricht kann ebenfalls als Anhang gespeichert werden, zum Beispiel als `.eml`-Datei.
-- **Verknüpfung:** Es gibt keinen direkten Verweis auf einen Ivy-Fall oder -Prozess und keinen Fremdschlüssel zu `ICase`. Die Verknüpfung erfolgt über einen Zeichenfolgenvergleich: Das Feld `caseId` jeder E-Mail wird auf den bei der Verarbeitung zurückgegebenen Wert gesetzt. Wird derselbe Wert im Attribut `caseId` des `MailBrowser` auf der Fallseite übergeben, fragt die Komponente die E-Mails anhand dieses Werts ab und zeigt sie für den Fall an.
+- **Verlinkung:** Es gibt keinen direkten Verweis auf einen Ivy-Fall oder
+  -Prozess (kein Fremdschlüssel zu `ICase`). Die Verknüpfung erfolgt über eine
+  Zeichenfolgenübereinstimmung **** : Jede E-Mail verfügt über ein Feld „
+  **`“ caseId`**, das auf den Wert gesetzt ist, der bei der Verarbeitung der
+  E-Mail zurückgegeben wurde. Wenn Sie einen Fallbildschirm öffnen und denselben
+  Wert an das Attribut „ `“ caseId` des MailBrowsers übergeben, fragt die
+  Komponente E-Mails anhand von `caseId` ab, sodass die E-Mails als zu diesem
+  Fall gehörig angezeigt werden.
 
-### Wenn es noch keinen Fall mit der extrahierten Referenz gibt
+#### Wenn es noch keinen Fall mit der extrahierten Referenz gibt
 
-Wird keine gültige Fallreferenz gefunden, wird die E-Mail als E-Mail „ohne Referenz“ behandelt. Sie wird in den Fehlerordner verschoben und eine Benachrichtigung über die nicht zuordenbare E-Mail ausgelöst.
+Wird keine gültige Referenz gefunden, wird die E-Mail als „keine Referenz“
+behandelt (in den Fehlerordner verschoben, Benachrichtigung wegen unklarer
+E-Mail).
 
-### Extraktion der Fallreferenz anpassen
+---
 
-Standardmäßig verwendet die Komponente die erste Erfassungsgruppe von `caseReferenceRegex` im Betreff als Fallkennung und speichert sie in `Mail.caseId`. Wenn Ihre Fälle nach einem anderen Schema identifiziert werden – zum Beispiel über eine interne UUID oder einen nachzuschlagenden Code –, können Sie die Methode `getReferenceCaseId` in einem benutzerdefinierten E-Mail-Handler überschreiben.
+#### Anpassen der Art und Weise, wie die Fallreferenz extrahiert wird
 
-**Aufgabe von `getReferenceCaseId`**
+Standardmäßig verwendet die Komponente die erste Erfassungsgruppe „ **“** des
+Ausdrucks „ `“ caseReferenceRegex` im E-Mail-Betreff als Fall-ID und speichert
+diese unter `Mail.caseId`. Wenn Ihre Fälle nach einem anderen Schema
+identifiziert werden (z. B. durch eine interne UUID oder einen Code, der
+nachgeschlagen werden muss), können Sie **die Methode `getReferenceCaseId`** in
+einem benutzerdefinierten E-Mail-Handler überschreiben.
+
+**Was „ `“, „getReferenceCaseId“ und „` “ bewirken**
 
 - **Signatur:** `protected String getReferenceCaseId(String subject)`
-- **Eingabe:** der Betreff der E-Mail.
-- **Ausgabe:** die Zeichenfolge, die in `Mail.caseId` gespeichert werden soll. Dieser Wert verknüpft die E-Mail im `MailBrowser` mit einem Fall. Geben Sie `null` oder eine leere Zeichenfolge zurück, wenn keine gültige Referenz gefunden wird. Die E-Mail wird dann als E-Mail „ohne Referenz“ behandelt.
+- **Eingabe:** Der Betreff der E-Mail.
+- **Ausgabe:** Die Zeichenkette, die unter
+  `gespeichert werden soll. Mail.caseId`. Dies ist der Wert, der verwendet wird,
+  um die E-Mail im MailBrowser mit einem Fall zu verknüpfen. Geben Sie `null`
+  (oder eine leere Zeichenkette) zurück, wenn keine gültige Referenz gefunden
+  wird; die E-Mail wird dann als „keine Referenz“ behandelt.
 
-**Standardverhalten** – `AbstractEmailHandler` liest `caseReferenceRegex` aus den Variablen, wendet den Ausdruck ohne Berücksichtigung der Groß- und Kleinschreibung auf den Betreff an und gibt die erste Erfassungsgruppe zurück, zum Beispiel `C-2025-01` aus `[Ref=C-2025-01]`.
+**Standardverhalten** (in `AbstractEmailHandler`): Kompiliert
+`caseReferenceRegex` aus Variablen, gleicht es mit dem Betreff ab (ohne
+Berücksichtigung der Groß-/Kleinschreibung) und gibt die erste Erfassungsgruppe
+zurück (z. B. `C-2025-01` aus `[Ref=C-2025-01]`).
 
-**Beispiele für eigenes Verhalten**
+**Beispiele für benutzerdefiniertes Verhalten**
 
-- **Lesbaren Code zurückgeben:** Verwenden Sie das Standardverhalten oder geben Sie die erfasste Zeichenfolge unverändert zurück. Verwenden Sie denselben Code im Attribut `caseId` des `MailBrowser`, zum Beispiel `data.caseId` als Fallcode.
-- **Interne Fall-UUID zurückgeben:** Extrahieren Sie in Ihrem Handler den Code aus dem Betreff, suchen Sie den Fall im Repository (zum Beispiel anhand des Geschäftscodes) und geben Sie die interne ID des Falls zurück. Übergeben Sie dieselbe ID an den `MailBrowser`, zum Beispiel mit `caseId="#{ivy.case.getId()}"` oder über das ID-Feld Ihres Falls.
-- **Existenz des Falls prüfen:** Suchen Sie anhand des extrahierten Codes nach dem Fall. Wird er nicht gefunden, geben Sie `null` zurück. Die E-Mail wird dann als E-Mail „ohne Referenz“ behandelt und kann manuell bearbeitet werden.
+- **Geben Sie einen für Menschen lesbaren Code zurück:** Behalten Sie den
+  Standardwert bei oder geben Sie die Regex-Erfassungsgruppe unverändert zurück;
+  verwenden Sie denselben Code wie im MailBrowser `caseId` (z. B. `data.caseId`
+  = Fallcode).
+- **Geben Sie die interne Fall-UUID zurück:** Verwenden Sie in Ihrem Handler den
+  regulären Ausdruck, um den Code aus dem Betreff zu extrahieren, suchen Sie
+  Ihren Fall (z. B. anhand der Geschäftsnummer) im Repository und geben Sie die
+  interne ID des Falls zurück. Übergeben Sie diese ID dann an den MailBrowser
+  (z. B. `caseId="#{ivy.case.getId()}"` oder in das ID-Feld Ihres Falls).
+- **Überprüfen Sie, ob der Fall existiert:** Suchen Sie den Fall anhand des
+  extrahierten Codes; falls er nicht gefunden wird, geben Sie `null` zurück,
+  damit die E-Mail als „keine Referenz“ behandelt wird und ein Benutzer sie
+  manuell bearbeiten kann.
 
-**Benutzerdefinierte Methode `getReferenceCaseId` verwenden**
+**Schritte zur Verwendung eines benutzerdefinierten „
+`“ mit „getReferenceCaseId“`**
 
-1. **Benutzerdefinierten E-Mail-Handler erstellen**
+1. **Erstellen Sie einen benutzerdefinierten E-Mail-Handler unter**\
+   Fügen Sie eine Klasse hinzu, die `AbstractEmailHandler` erweitert, und
+   überschreiben Sie `getReferenceCaseId(String subject)`
 
-   Fügen Sie eine Klasse hinzu, die `AbstractEmailHandler` erweitert, und überschreiben Sie `getReferenceCaseId(String subject)`.
+   Referenz: `CustomEmailHandler` in case-mail-component-utils-demo
 
-   Beispiel: `CustomEmailHandler` in `case-mail-component-utils-demo`.
 
-2. **Benutzerdefinierten Handler-Generator erstellen**
+2. **Erstellen Sie einen benutzerdefinierten Handler-Generator unter**\
+   Fügen Sie eine Klasse hinzu, die `AbstractEmailHandlerCreator` erweitert und
+   Ihren Handler zurückgibt
 
-   Fügen Sie eine Klasse hinzu, die `AbstractEmailHandlerCreator` erweitert und Ihren Handler zurückgibt.
+   Referenz: `CustomEmailHandlerCreator` in case-mail-component-utils-demo
 
-   Beispiel: `CustomEmailHandlerCreator` in `case-mail-component-utils-demo`.
-
-3. **Beim Abrufen der E-Mails den eigenen Generator verwenden**
-
-   Der Ablauf zum Abrufen von E-Mails verwendet `AbstractEmailHandlerCreator`, um den Handler zu erstellen. Damit Ihre Implementierung verwendet wird, müssen Sie den Prozess `HandleRetrieveMail` in Ihrem Projekt überschreiben und dort Ihren Generator statt des Standardgenerators erstellen. Verwenden Sie im Skript vor dem Aufruf der Abruflogik:
+3. **Verwenden Sie Ihren Creator beim Abrufen von E-Mails**\
+   Der „retrieve-mail“-Ablauf nutzt `AbstractEmailHandlerCreator`, um den
+   Handler abzurufen. Um Ihre Implementierung zu verwenden, müssen Sie **den
+   Prozess „HandleRetrieveMail“** in Ihrem Projekt überschreiben, sodass dieser
+   Ihren Creator anstelle des Standard-Creators instanziiert. Verwenden Sie im
+   Skript, das vor dem Aufruf der Abruflogik ausgeführt wird, Folgendes:
 
    ```java
    AbstractEmailHandlerCreator emailHandlerCreator = new CustomEmailHandlerCreator();
    emailHandlerCreator.retrieveEmails(in.storeName);
    ```
 
-   Der Standardprozess verwendet `DefaultEmailHandlerCreator` und `DefaultEmailHandler`. Ihre Überschreibung verwendet stattdessen `CustomEmailHandlerCreator` und `CustomEmailHandler`.
+   (Der Standardprozess verwendet `DefaultEmailHandlerCreator` und
+   `DefaultEmailHandler`; Ihre Überschreibung ersetzt dies durch
+   `CustomEmailHandlerCreator` und `CustomEmailHandler`.)
 
-Danach wird für jede abgerufene E-Mail Ihre Implementierung von `getReferenceCaseId` verwendet. Stellen Sie sicher, dass der zurückgegebene Wert genau dem Wert entspricht, den Sie auf der Fallseite im Attribut `caseId` des `MailBrowser` übergeben. So werden die E-Mails dem richtigen Fall zugeordnet.
+Danach wird jede abgerufene E-Mail Ihre Logik „ `“ und „getReferenceCaseId“`
+verwenden. Stellen Sie sicher, dass der von Ihnen zurückgegebene Wert genau dem
+entspricht, den Sie als „ `“ und „caseId“` an den MailBrowser auf dem
+Fallbildschirm übergeben, damit die E-Mails unter dem richtigen Fall angezeigt
+werden.
